@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>新增配置</title>
+  <link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body>
+  <header class="container">
+    <h1>新增配置</h1>
+    <a class="btn" href="/">返回</a>
+  </header>
+  <main class="container">
+    <form method="post" action="/configs" class="card">
+      <label>名称（可选）
+        <input type="text" name="name" placeholder="例如：客服机器人" maxlength="128" />
+      </label>
+      <label>Stack AI API URL
+        <input type="url" name="api_url" required placeholder="https://api.stack-ai.com/inference/v0/run/..." />
+      </label>
+      <label>Stack AI API Key
+        <input type="password" name="api_key" required placeholder="Bearer Token" />
+      </label>
+      <button class="btn" type="submit">保存</button>
+    </form>
+  </main>
+</body>
+</html>

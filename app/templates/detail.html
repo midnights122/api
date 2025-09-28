@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>配置详情</title>
+  <link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body>
+  <header class="container">
+    <h1>配置详情</h1>
+    <a class="btn" href="/">返回</a>
+  </header>
+  <main class="container">
+    <section class="card">
+      <h2>基础信息</h2>
+      <p><strong>名称：</strong>{{ conf.name or '-' }}</p>
+      <p><strong>模型ID：</strong><code>{{ conf.model_id }}</code></p>
+      <p><strong>代理API Key：</strong><code>{{ conf.proxy_api_key }}</code></p>
+      <p><strong>Stack AI URL：</strong><code>{{ conf.api_url }}</code></p>
+    </section>
+
+    <section class="card">
+      <h2>使用方式</h2>
+      <p>在调用时，使用下方的 Model 与 代理 API Key：</p>
+      <details open>
+        <summary>curl</summary>
+        <pre><code>curl -X POST "{{ request.base_url }}v1/chat/completions" \
+-H "Authorization: Bearer {{ conf.proxy_api_key }}" \
+-H "Content-Type: application/json" \
+-d '{
+  "model": "{{ conf.model_id }}",
+  "messages": [{"role":"user","content":"你好"}],
+  "user": "your-user-id"
+}'
+        </code></pre>
+      </details>
+
+      <details>
+        <summary>Node.js (openai SDK)</summary>
+        <pre><code>import OpenAI from "openai";
+const client = new OpenAI({ baseURL: "{{ request.base_url }}v1", apiKey: "{{ conf.proxy_api_key }}" });
+const res = await client.chat.completions.create({
+  model: "{{ conf.model_id }}",
+  messages: [{ role: "user", content: "你好" }],
+  user: "your-user-id",
+});
+console.log(res.choices[0].message.content);
+        </code></pre>
+      </details>
+
+      <details>
+        <summary>Python (openai)</summary>
+        <pre><code>from openai import OpenAI
+client = OpenAI(base_url="{{ request.base_url }}v1", api_key="{{ conf.proxy_api_key }}")
+res = client.chat.completions.create(
+  model="{{ conf.model_id }}",
+  messages=[{"role": "user", "content": "你好"}],
+  user="your-user-id",
+)
+print(res.choices[0].message.content)
+        </code></pre>
+      </details>
+    </section>
+
+    <section class="card danger">
+      <h2>危险操作</h2>
+      <form method="post" action="/configs/{{ conf.id }}/delete" onsubmit="return confirm('确认删除该配置？');">
+        <button class="btn btn-danger" type="submit">删除配置</button>
+      </form>
+    </section>
+  </main>
+</body>
+</html>

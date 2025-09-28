@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>StackAI → OpenAI 代理</title>
+    <link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body>
+<header class="container">
+    <h1>StackAI → OpenAI 代理</h1>
+    <a class="btn" href="/configs/new">新增配置</a>
+  </header>
+  <main class="container">
+    {% if configs|length == 0 %}
+      <p>还没有配置，点击“新增配置”开始。</p>
+    {% else %}
+      <table class="table">
+        <thead>
+          <tr>
+            <th>名称</th>
+            <th>模型ID</th>
+            <th>创建时间</th>
+            <th>操作</th>
+          </tr>
+        </thead>
+        <tbody>
+        {% for c in configs %}
+          <tr>
+            <td>{{ c.name or '-' }}</td>
+            <td><code>{{ c.model_id }}</code></td>
+            <td>{{ c.created_at | int | datetime }}</td>
+            <td>
+              <a class="btn btn-small" href="/configs/{{ c.id }}">查看</a>
+            </td>
+          </tr>
+        {% endfor %}
+        </tbody>
+      </table>
+    {% endif %}
+  </main>
+  <script>
+    // Simple datetime filter fallback if not provided by server
+    document.querySelectorAll('td').forEach(td => {
+      if (/^\d{10}$/.test(td.textContent.trim())) {
+        const ts = parseInt(td.textContent.trim(), 10) * 1000;
+        const d = new Date(ts);
+        td.textContent = d.toLocaleString();
+      }
+    });
+  </script>
+</body>
+</html>
